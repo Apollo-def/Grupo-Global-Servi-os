@@ -1,0 +1,16 @@
+{
+  "name": "grupo-global-servicos",
+  "version": "1.0.0",
+  "description": "Website for Grupo Global Serviços, showcasing company information and services.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src",
+    "build": "echo 'Build process not defined yet.'"
+  },
+  "author": "Grupo Global Serviços",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}
