@@ -1,25 +1,35 @@
-    // main.js - Main JavaScript file for Grupo Global Serviços website
+// Import Lucide icons library
+import lucide from "lucide"
 
-// Placeholder for future JavaScript functionality
-// This file can be used to add interactive features such as form validation, animations, or dynamic content loading
+// Initialize Lucide icons
+document.addEventListener("DOMContentLoaded", () => {
+  lucide.createIcons()
 
-// Example: Form submission handler (uncomment and modify as needed)
-/*
-document.getElementById('formulario').addEventListener('submit', function(event) {
-    event.preventDefault();
-    // Add form validation or submission logic here
-    alert('Form submitted!');
-});
-*/
+  // Smooth scrolling for navigation links
+  const navLinks = document.querySelectorAll('a[href^="#"]')
+  navLinks.forEach((link) => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault()
+      const targetId = this.getAttribute("href")
+      const targetSection = document.querySelector(targetId)
+      if (targetSection) {
+        targetSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        })
+      }
+    })
+  })
 
-// Smooth scrolling for navigation links (uncomment to enable)
-/*
-document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
-    });
-});
-*/
+  // Button click handlers
+  const buttons = document.querySelectorAll(".btn")
+  buttons.forEach((button) => {
+    button.addEventListener("click", function () {
+      // Add click animation
+      this.style.transform = "scale(0.95)"
+      setTimeout(() => {
+        this.style.transform = "scale(1)"
+      }, 150)
+    })
+  })
+})

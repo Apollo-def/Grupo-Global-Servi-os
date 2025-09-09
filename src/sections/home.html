@@ -1,22 +1,27 @@
-<!-- Home Page - Grupo Global Serviços -->
+<!-- Home - Grupo Global Serviços -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <!-- Meta tags for character encoding and responsive design -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Grupo Global Serviços</title>
-    <!-- Link to external stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <title>Início - Grupo Global Serviços</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <!-- Header Section with Logo and Navigation -->
     <header>
-        <div class="logo">Grupo Global Serviços</div>
+        <div class="logo">
+            <img src="https://via.placeholder.com/150x50?text=Logo+Grupo+Global" alt="Grupo Global Logo" />
+        </div>
         <nav>
-            <ul>
-                <li><a href="home.html">Home</a></li>
-                <li><a href="sobre-nos.html">Sobre Nós</a></li>
+            <ul class="menu">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="sobre-nos.html">Sobre Nós &#x25BE;</a>
+                    <ul class="submenu">
+                        <li><a href="sobre-nos.html#missao-visao-valores">Missão, Visão e Valores</a></li>
+                        <li><a href="sobre-nos.html#canal-denuncia">Canal de Denúncia</a></li>
+                    </ul>
+                </li>
                 <li><a href="integridade.html">Integridade</a></li>
                 <li><a href="negocios.html">Negócios</a></li>
                 <li><a href="pessoas.html">Pessoas</a></li>
@@ -24,32 +29,126 @@
             </ul>
         </nav>
     </header>
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Bem-vindo ao Grupo Global Serviços</h1>
-        <p>Comprometidos com a qualidade e resultados excepcionais.</p>
-    </section>
 
-    <!-- Highlights Section -->
-    <section>
-        <h2>Nossos Destaques</h2>
-        <p>Oferecemos soluções inovadoras para atender às necessidades do setor público e privado.</p>
-        <ul>
-            <li>Excelência em serviços</li>
-            <li>Equipe qualificada e diversificada</li>
-            <li>Compromisso com a integridade e ética</li>
-        </ul>
-    </section>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Excelência em Terceirização de Mão de Obra</h1>
+                <p>Mais de 20 anos de experiência em soluções personalizadas para o setor público e privado</p>
+                <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+            </div>
+        </section>
 
-    <!-- Why Choose Us Section -->
-    <section>
-        <h2>Por que escolher o Grupo Global?</h2>
-        <p>Com anos de experiência no mercado, nossa missão é proporcionar serviços de alta qualidade que superem as expectativas de nossos clientes.</p>
-    </section>
+        <!-- Destaques -->
+        <section class="highlights">
+            <div class="container">
+                <h2>Nossos Diferenciais</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card">
+                        <div class="icon">🏆</div>
+                        <h3>Excelência</h3>
+                        <p>Qualidade comprovada em todos os nossos serviços</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">🌎</div>
+                        <h3>Atuação Nacional</h3>
+                        <p>Presente em 9 estados brasileiros</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">🤝</div>
+                        <h3>Compromisso Social</h3>
+                        <p>Valorização da diversidade e inclusão</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- Footer Section -->
+        <!-- Sobre Nós -->
+        <section class="about-preview">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Quem Somos</h2>
+                        <p>O Grupo Global Serviços é uma empresa especializada em terceirização de mão de obra, com mais de 20 anos de experiência no mercado. Atuamos em diversos segmentos, oferecendo soluções personalizadas para atender às necessidades específicas de cada cliente.</p>
+                        <p>Nossa equipe altamente qualificada e comprometida é o nosso maior patrimônio, garantindo a excelência na prestação de serviços.</p>
+                        <a href="sobre-nos.html" class="btn btn-outline">Conheça Mais</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://via.placeholder.com/500x350" alt="Equipe Grupo Global">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nossos Serviços -->
+        <section class="services">
+            <div class="container">
+                <h2>Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🧹</div>
+                        <h3>Limpeza e Conservação</h3>
+                        <p>Serviços de limpeza predial e higienização hospitalar com equipes treinadas e certificadas.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🚪</div>
+                        <h3>Portaria e Recepção</h3>
+                        <p>Profissionais qualificados para recepção e controle de acesso em condomínios e empresas.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🏗️</div>
+                        <h3>Obras e Manutenção</h3>
+                        <p>Execução de reformas, pinturas e manutenções preventivas e corretivas.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💼</div>
+                        <h3>Apoio Administrativo</h3>
+                        <p>Profissionais capacitados para diversas funções administrativas e de suporte.</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="negocios.html" class="btn btn-primary">Ver Todos os Serviços</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Pronto para transformar sua empresa?</h2>
+                <p>Entre em contato conosco e descubra como podemos ajudar o seu negócio a alcançar novos patamares.</p>
+                <a href="contato.html" class="btn btn-white">Fale Conosco</a>
+            </div>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2023 Grupo Global Serviços. Todos os direitos reservados.</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Email: atendimento@grupoglobal.org</p>
+                <p>Telefone: (11) 2898-4712</p>
+            </div>
+            <div class="footer-section">
+                <h3>Localização</h3>
+                <p>Av. Sagitário, nº 138, Conj. 808A, Torre 1</p>
+                <p>Sítio Tamboré, Alphaville Barueri – SP</p>
+                <p>CEP 06473-073</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="sobre-nos.html">Sobre Nós</a></li>
+                    <li><a href="negocios.html">Nossos Serviços</a></li>
+                    <li><a href="pessoas.html">Trabalhe Conosco</a></li>
+                    <li><a href="sobre-nos.html#canal-denuncia">Canal de Denúncia</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Grupo Global Serviços. Todos os direitos reservados.</p>
+        </div>
     </footer>
 </body>
 </html>
