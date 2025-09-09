@@ -1,32 +1,34 @@
-/* Reset and Base Styles */
+/* Reset e estilos base para garantir consistência entre navegadores */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin: 0; /* Remove margens padrão de todos os elementos */
+  padding: 0; /* Remove preenchimentos padrão de todos os elementos */
+  box-sizing: border-box; /* Inclui padding e border na largura/altura total */
 }
 
-/* Updated color palette to match design brief with professional Brazilian corporate colors */
+/* Paleta de cores atualizada para combinar com o design profissional brasileiro corporativo */
 :root {
-  --background: #ffffff;
-  --foreground: #374151;
-  --card: #f8fafc;
-  --card-foreground: #374151;
-  --popover: #ffffff;
-  --popover-foreground: #374151;
-  --primary: #374151;
-  --primary-foreground: #ffffff;
-  --secondary: #f59e0b;
-  --secondary-foreground: #374151;
-  --muted: #f8fafc;
-  --muted-foreground: #1f2937;
-  --accent: #f59e0b;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #ffffff;
-  --ring: rgba(245, 158, 11, 0.5);
-  --radius: 0.5rem;
+  /* Cores principais do tema */
+  --background: #ffffff; /* Cor de fundo principal */
+  --foreground: #374151; /* Cor do texto principal */
+  --card: #f8fafc; /* Cor de fundo dos cards */
+  --card-foreground: #374151; /* Cor do texto nos cards */
+  --popover: #ffffff; /* Cor de fundo dos popovers */
+  --popover-foreground: #374151; /* Cor do texto nos popovers */
+  --primary: #374151; /* Cor primária (botões principais) */
+  --primary-foreground: #ffffff; /* Cor do texto sobre fundo primário */
+  --secondary: #f59e0b; /* Cor secundária (destaques) */
+  --secondary-foreground: #374151; /* Cor do texto sobre fundo secundário */
+  --muted: #f8fafc; /* Cor de fundo para elementos sutis */
+  --muted-foreground: #1f2937; /* Cor do texto para elementos sutis */
+  --accent: #f59e0b; /* Cor de destaque/acento */
+  --accent-foreground: #ffffff; /* Cor do texto sobre fundo de destaque */
+  --destructive: #dc2626; /* Cor para elementos de erro/destrutivo */
+  --destructive-foreground: #ffffff; /* Cor do texto sobre fundo destrutivo */
+  --border: #e5e7eb; /* Cor das bordas */
+  --input: #ffffff; /* Cor de fundo dos campos de entrada */
+  --ring: rgba(245, 158, 11, 0.5); /* Cor do anel de foco com transparência */
+  --radius: 0.5rem; /* Raio de borda padrão para cantos arredondados */
+  /* Cores específicas para sidebar (se usado) */
   --sidebar: #f8fafc;
   --sidebar-foreground: #374151;
   --sidebar-primary: #374151;
@@ -37,589 +39,598 @@
   --sidebar-ring: rgba(245, 158, 11, 0.5);
 }
 
+/* Estilos do corpo da página */
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  color: var(--foreground);
-  background-color: var(--background);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Família de fontes moderna com fallbacks */
+  line-height: 1.6; /* Altura da linha para melhor legibilidade */
+  color: var(--foreground); /* Cor do texto usando variável CSS */
+  background-color: var(--background); /* Cor de fundo usando variável CSS */
 }
 
+/* Container para centralizar e limitar a largura máxima do conteúdo */
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
+  max-width: 1200px; /* Largura máxima do container */
+  margin: 0 auto; /* Centraliza horizontalmente */
+  padding: 0 1rem; /* Padding lateral responsivo */
 }
 
-/* Header Styles */
+/* Estilos do cabeçalho da página */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  position: sticky; /* Fixa o cabeçalho no topo da página */
+  top: 0; /* Posição do topo */
+  z-index: 50; /* Garante que fique acima de outros elementos */
+  background: rgba(255, 255, 255, 0.95); /* Fundo branco semi-transparente */
+  backdrop-filter: blur(10px); /* Efeito de desfoque no fundo */
+  border-bottom: 1px solid var(--border); /* Borda inferior sutil */
 }
 
 .header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 4rem;
+  display: flex; /* Layout flexível */
+  align-items: center; /* Alinha itens verticalmente ao centro */
+  justify-content: space-between; /* Espaça itens entre si */
+  height: 4rem; /* Altura fixa do cabeçalho */
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: flex; /* Layout flexível para logo */
+  align-items: center; /* Alinha ícone e texto */
+  gap: 0.5rem; /* Espaço entre ícone e texto */
 }
 
 .logo-icon {
-  width: 2rem;
-  height: 2rem;
-  color: var(--accent);
+  width: 2rem; /* Largura do ícone */
+  height: 2rem; /* Altura do ícone */
+  color: var(--accent); /* Cor do ícone usando variável */
 }
 
 .logo-text {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.25rem; /* Tamanho da fonte do texto da logo */
+  font-weight: 700; /* Peso da fonte (negrito) */
 }
 
 .nav {
-  display: none;
-  gap: 1.5rem;
+  display: none; /* Esconde navegação em telas pequenas */
+  gap: 1.5rem; /* Espaço entre links */
 }
 
+/* Media query para telas maiores que 768px */
 @media (min-width: 768px) {
   .nav {
-    display: flex;
+    display: flex; /* Mostra navegação em telas maiores */
   }
 }
 
 .nav-link {
-  text-decoration: none;
-  color: var(--foreground);
-  font-weight: 500;
-  transition: color 0.2s;
+  text-decoration: none; /* Remove sublinhado dos links */
+  color: var(--foreground); /* Cor do texto usando variável */
+  font-weight: 500; /* Peso da fonte */
+  transition: color 0.2s; /* Transição suave na cor */
 }
 
 .nav-link:hover {
-  color: var(--accent);
+  color: var(--accent); /* Cor do link ao passar o mouse */
 }
 
-/* Button Styles */
+/* Estilos dos botões */
 .btn {
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: var(--radius);
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-  display: inline-block;
-  text-align: center;
+  padding: 0.5rem 1rem; /* Padding interno do botão */
+  border: none; /* Remove borda padrão */
+  border-radius: var(--radius); /* Cantos arredondados usando variável */
+  font-weight: 500; /* Peso da fonte */
+  cursor: pointer; /* Cursor de ponteiro ao passar o mouse */
+  transition: all 0.2s; /* Transição suave em todas as propriedades */
+  text-decoration: none; /* Remove sublinhado se for link */
+  display: inline-block; /* Comportamento de bloco inline */
+  text-align: center; /* Centraliza o texto */
 }
 
 .btn-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--primary); /* Fundo primário */
+  color: var(--primary-foreground); /* Cor do texto sobre fundo primário */
 }
 
 .btn-primary:hover {
-  background-color: var(--muted-foreground);
+  background-color: var(--muted-foreground); /* Cor de fundo ao passar o mouse */
 }
 
 .btn-outline {
-  background-color: transparent;
-  color: var(--foreground);
-  border: 1px solid var(--border);
+  background-color: transparent; /* Fundo transparente */
+  color: var(--foreground); /* Cor do texto */
+  border: 1px solid var(--border); /* Borda sutil */
 }
 
 .btn-outline:hover {
-  background-color: var(--muted);
+  background-color: var(--muted); /* Fundo sutil ao passar o mouse */
 }
 
 .btn-large {
-  padding: 0.75rem 2rem;
-  font-size: 1.125rem;
+  padding: 0.75rem 2rem; /* Padding maior para botões grandes */
+  font-size: 1.125rem; /* Tamanho de fonte maior */
 }
 
 .btn-full {
-  width: 100%;
+  width: 100%; /* Largura total do container pai */
 }
 
-/* Enhanced hero section with professional gradient background and improved typography */
+/* Seção hero aprimorada com fundo gradiente profissional e tipografia melhorada */
 .hero {
-  padding: 6rem 1rem;
-  text-align: center;
-  background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%);
-  position: relative;
-  overflow: hidden;
+  padding: 6rem 1rem; /* Padding vertical e horizontal */
+  text-align: center; /* Centraliza o texto */
+  background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%); /* Gradiente diagonal */
+  position: relative; /* Para posicionamento absoluto dos pseudo-elementos */
+  overflow: hidden; /* Esconde conteúdo que ultrapassa */
 }
 
 .hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url("/placeholder.svg?height=800&width=1200");
-  background-size: cover;
-  background-position: center;
-  opacity: 0.1;
-  z-index: 1;
+  content: ""; /* Pseudo-elemento para fundo */
+  position: absolute; /* Posicionamento absoluto */
+  top: 0; /* Topo */
+  left: 0; /* Esquerda */
+  right: 0; /* Direita */
+  bottom: 0; /* Fundo */
+  background-image: url("/placeholder.svg?height=800&width=1200"); /* Imagem de fundo */
+  background-size: cover; /* Cobre toda a área */
+  background-position: center; /* Centralizada */
+  opacity: 0.1; /* Transparência */
+  z-index: 1; /* Camada inferior */
 }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
+  position: relative; /* Posicionamento relativo para z-index */
+  z-index: 2; /* Camada superior ao fundo */
 }
 
 .hero-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  color: var(--primary);
+  font-size: 2.5rem; /* Tamanho da fonte */
+  font-weight: 700; /* Peso da fonte (negrito) */
+  margin-bottom: 1.5rem; /* Margem inferior */
+  line-height: 1.2; /* Altura da linha */
+  color: var(--primary); /* Cor usando variável */
 }
 
+/* Media query para telas maiores que 768px */
 @media (min-width: 768px) {
   .hero-title {
-    font-size: 3.75rem;
+    font-size: 3.75rem; /* Tamanho maior em telas grandes */
   }
 }
 
 .hero-description {
-  font-size: 1.25rem;
-  color: var(--muted-foreground);
-  margin-bottom: 2rem;
-  max-width: 48rem;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
+  font-size: 1.25rem; /* Tamanho da fonte */
+  color: var(--muted-foreground); /* Cor usando variável */
+  margin-bottom: 2rem; /* Margem inferior */
+  max-width: 48rem; /* Largura máxima */
+  margin-left: auto; /* Centraliza horizontalmente */
+  margin-right: auto; /* Centraliza horizontalmente */
+  line-height: 1.6; /* Altura da linha */
 }
 
 .hero-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
+  display: flex; /* Layout flexível */
+  flex-direction: column; /* Direção vertical */
+  gap: 1rem; /* Espaço entre botões */
+  align-items: center; /* Alinha ao centro */
 }
 
+/* Media query para telas maiores que 640px */
 @media (min-width: 640px) {
   .hero-buttons {
-    flex-direction: row;
-    justify-content: center;
+    flex-direction: row; /* Direção horizontal */
+    justify-content: center; /* Centraliza horizontalmente */
   }
 }
 
-/* Enhanced about section with professional imagery and improved card design */
+/* Seção sobre aprimorada com imagens profissionais e design de cards melhorado */
 .about {
-  padding: 5rem 1rem;
-  background-color: var(--background);
+  padding: 5rem 1rem; /* Padding vertical e horizontal */
+  background-color: var(--background); /* Fundo usando variável */
 }
 
 .about-grid {
-  display: grid;
-  gap: 4rem;
-  align-items: center;
+  display: grid; /* Layout em grid */
+  gap: 4rem; /* Espaço entre itens */
+  align-items: center; /* Alinha itens verticalmente ao centro */
 }
 
+/* Media query para telas maiores que 768px */
 @media (min-width: 768px) {
   .about-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* Duas colunas de largura igual */
   }
 }
 
 .section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  color: var(--primary);
-  line-height: 1.2;
+  font-size: 2.5rem; /* Tamanho da fonte */
+  font-weight: 700; /* Peso da fonte (negrito) */
+  margin-bottom: 1.5rem; /* Margem inferior */
+  color: var(--primary); /* Cor usando variável */
+  line-height: 1.2; /* Altura da linha */
 }
 
 .about-paragraph {
-  color: var(--muted-foreground);
-  margin-bottom: 1.5rem;
-  line-height: 1.7;
-  font-size: 1.1rem;
+  color: var(--muted-foreground); /* Cor usando variável */
+  margin-bottom: 1.5rem; /* Margem inferior */
+  line-height: 1.7; /* Altura da linha */
+  font-size: 1.1rem; /* Tamanho da fonte */
 }
 
 .stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 2rem;
-  padding: 2rem;
-  background: var(--muted);
-  border-radius: var(--radius);
+  display: grid; /* Layout em grid */
+  grid-template-columns: 1fr 1fr; /* Duas colunas */
+  gap: 2rem; /* Espaço entre itens */
+  margin-top: 2rem; /* Margem superior */
+  padding: 2rem; /* Padding interno */
+  background: var(--muted); /* Fundo usando variável */
+  border-radius: var(--radius); /* Cantos arredondados */
 }
 
 .stat {
-  text-align: center;
+  text-align: center; /* Centraliza o texto */
 }
 
 .stat-number {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--accent);
-  display: block;
+  font-size: 2.5rem; /* Tamanho da fonte */
+  font-weight: 700; /* Peso da fonte (negrito) */
+  color: var(--accent); /* Cor usando variável */
+  display: block; /* Comportamento de bloco */
 }
 
 .stat-label {
-  font-size: 0.875rem;
-  color: var(--muted-foreground);
-  font-weight: 500;
+  font-size: 0.875rem; /* Tamanho da fonte */
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-weight: 500; /* Peso da fonte */
 }
 
 .about-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: flex; /* Layout flexível */
+  flex-direction: column; /* Direção vertical */
+  gap: 1.5rem; /* Espaço entre cards */
 }
 
-/* Enhanced card styles with subtle shadows and hover effects */
+/* Estilos de cards aprimorados com sombras sutis e efeitos de hover */
 .card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background-color: var(--card); /* Fundo usando variável */
+  border: 1px solid var(--border); /* Borda sutil */
+  border-radius: var(--radius); /* Cantos arredondados */
+  overflow: hidden; /* Esconde conteúdo que ultrapassa */
+  transition: all 0.3s ease; /* Transição suave */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Sombra sutil */
 }
 
 .card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Sombra maior ao passar o mouse */
+  transform: translateY(-2px); /* Eleva o card */
 }
 
 .card-header {
-  padding: 1.5rem 1.5rem 0;
+  padding: 1.5rem 1.5rem 0; /* Padding superior e lateral */
 }
 
 .card-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--primary);
+  font-size: 1.25rem; /* Tamanho da fonte */
+  font-weight: 600; /* Peso da fonte */
+  margin-bottom: 0.5rem; /* Margem inferior */
+  color: var(--primary); /* Cor usando variável */
 }
 
 .card-subtitle {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.875rem; /* Tamanho da fonte */
 }
 
 .card-content {
-  padding: 1.5rem;
+  padding: 1.5rem; /* Padding interno */
 }
 
 .card-text {
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.95rem; /* Tamanho da fonte */
+  line-height: 1.6; /* Altura da linha */
 }
 
-/* Enhanced services section with professional grid layout and imagery */
+/* Seção de serviços aprimorada com layout em grid profissional e imagens */
 .services {
-  padding: 5rem 1rem;
-  background: var(--muted);
+  padding: 5rem 1rem; /* Padding vertical e horizontal */
+  background: var(--muted); /* Fundo usando variável */
 }
 
 .section-header {
-  text-align: center;
-  margin-bottom: 4rem;
+  text-align: center; /* Centraliza o texto */
+  margin-bottom: 4rem; /* Margem inferior */
 }
 
 .section-description {
-  color: var(--muted-foreground);
-  max-width: 36rem;
-  margin: 0 auto;
-  font-size: 1.1rem;
-  line-height: 1.6;
+  color: var(--muted-foreground); /* Cor usando variável */
+  max-width: 36rem; /* Largura máxima */
+  margin: 0 auto; /* Centraliza horizontalmente */
+  font-size: 1.1rem; /* Tamanho da fonte */
+  line-height: 1.6; /* Altura da linha */
 }
 
 .services-grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  display: grid; /* Layout em grid */
+  gap: 2rem; /* Espaço entre itens */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Colunas responsivas */
 }
 
 .service-card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  transition: all 0.3s ease;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+  background-color: var(--card); /* Fundo usando variável */
+  border: 1px solid var(--border); /* Borda sutil */
+  border-radius: var(--radius); /* Cantos arredondados */
+  padding: 2rem; /* Padding interno */
+  transition: all 0.3s ease; /* Transição suave */
+  text-align: center; /* Centraliza o texto */
+  position: relative; /* Para posicionamento absoluto do pseudo-elemento */
+  overflow: hidden; /* Esconde conteúdo que ultrapassa */
 }
 
 .service-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--primary));
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
+  content: ""; /* Pseudo-elemento para barra superior */
+  position: absolute; /* Posicionamento absoluto */
+  top: 0; /* Topo */
+  left: 0; /* Esquerda */
+  right: 0; /* Direita */
+  height: 4px; /* Altura da barra */
+  background: linear-gradient(90deg, var(--accent), var(--primary)); /* Gradiente */
+  transform: scaleX(0); /* Inicialmente invisível */
+  transition: transform 0.3s ease; /* Transição suave */
 }
 
 .service-card:hover::before {
-  transform: scaleX(1);
+  transform: scaleX(1); /* Mostra a barra ao passar o mouse */
 }
 
 .service-card:hover {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Sombra maior ao passar o mouse */
+  transform: translateY(-4px); /* Eleva o card */
 }
 
 .service-icon {
-  width: 3rem;
-  height: 3rem;
-  color: var(--accent);
-  margin-bottom: 1rem;
+  width: 3rem; /* Largura do ícone */
+  height: 3rem; /* Altura do ícone */
+  color: var(--accent); /* Cor usando variável */
+  margin-bottom: 1rem; /* Margem inferior */
 }
 
 .service-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: var(--primary);
+  font-size: 1.25rem; /* Tamanho da fonte */
+  font-weight: 600; /* Peso da fonte */
+  margin-bottom: 0.75rem; /* Margem inferior */
+  color: var(--primary); /* Cor usando variável */
 }
 
 .service-description {
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.95rem; /* Tamanho da fonte */
+  line-height: 1.5; /* Altura da linha */
 }
 
-/* Locations Section */
+/* Seção de Localização */
 .locations {
-  padding: 5rem 1rem;
-  background-color: var(--background);
+  padding: 5rem 1rem; /* Padding vertical e horizontal */
+  background-color: var(--background); /* Fundo usando variável */
 }
 
 .locations-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: grid; /* Layout em grid */
+  gap: 1.5rem; /* Espaço entre itens */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Colunas responsivas */
 }
 
 .location-card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  text-align: center;
-  transition: all 0.3s ease;
+  background-color: var(--card); /* Fundo usando variável */
+  border: 1px solid var(--border); /* Borda sutil */
+  border-radius: var(--radius); /* Cantos arredondados */
+  padding: 1.5rem; /* Padding interno */
+  text-align: center; /* Centraliza o texto */
+  transition: all 0.3s ease; /* Transição suave */
 }
 
 .location-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Sombra ao passar o mouse */
+  transform: translateY(-2px); /* Eleva o card */
 }
 
 .location-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  display: flex; /* Layout flexível */
+  align-items: center; /* Alinha itens verticalmente ao centro */
+  justify-content: center; /* Centraliza horizontalmente */
+  gap: 0.5rem; /* Espaço entre itens */
+  margin-bottom: 0.5rem; /* Margem inferior */
 }
 
 .location-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--accent);
+  width: 1.25rem; /* Largura do ícone */
+  height: 1.25rem; /* Altura do ícone */
+  color: var(--accent); /* Cor usando variável */
 }
 
 .badge {
-  background-color: var(--accent);
-  color: var(--accent-foreground);
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  background-color: var(--accent); /* Fundo usando variável */
+  color: var(--accent-foreground); /* Cor do texto sobre fundo de destaque */
+  padding: 0.25rem 0.5rem; /* Padding interno */
+  border-radius: 0.25rem; /* Cantos arredondados */
+  font-size: 0.75rem; /* Tamanho da fonte */
+  font-weight: 500; /* Peso da fonte */
 }
 
 .location-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--primary);
+  font-size: 1.125rem; /* Tamanho da fonte */
+  font-weight: 600; /* Peso da fonte */
+  margin-bottom: 0.25rem; /* Margem inferior */
+  color: var(--primary); /* Cor usando variável */
 }
 
 .location-phone {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.875rem; /* Tamanho da fonte */
 }
 
-/* Compliance Section */
+/* Seção de Compliance */
 .compliance {
-  padding: 5rem 1rem;
-  background: var(--muted);
+  padding: 5rem 1rem; /* Padding vertical e horizontal */
+  background: var(--muted); /* Fundo usando variável */
 }
 
 .compliance-grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: grid; /* Layout em grid */
+  gap: 2rem; /* Espaço entre itens */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colunas responsivas */
 }
 
 .compliance-card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  transition: all 0.3s ease;
-  text-align: center;
+  background-color: var(--card); /* Fundo usando variável */
+  border: 1px solid var(--border); /* Borda sutil */
+  border-radius: var(--radius); /* Cantos arredondados */
+  padding: 2rem; /* Padding interno */
+  transition: all 0.3s ease; /* Transição suave */
+  text-align: center; /* Centraliza o texto */
 }
 
 .compliance-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Sombra ao passar o mouse */
+  transform: translateY(-2px); /* Eleva o card */
 }
 
 .compliance-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: var(--primary);
+  font-size: 1.25rem; /* Tamanho da fonte */
+  font-weight: 600; /* Peso da fonte */
+  margin-bottom: 0.75rem; /* Margem inferior */
+  color: var(--primary); /* Cor usando variável */
 }
 
 .compliance-description {
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.95rem; /* Tamanho da fonte */
+  line-height: 1.5; /* Altura da linha */
 }
 
 .compliance-action {
-  text-align: center;
-  margin-top: 3rem;
+  text-align: center; /* Centraliza o texto */
+  margin-top: 3rem; /* Margem superior */
 }
 
-/* Contact Section */
+/* Seção de Contato */
 .contact {
-  padding: 5rem 1rem;
-  background-color: var(--background);
+  padding: 5rem 1rem; /* Padding vertical e horizontal */
+  background-color: var(--background); /* Fundo usando variável */
 }
 
 .contact-grid {
-  display: grid;
-  gap: 3rem;
+  display: grid; /* Layout em grid */
+  gap: 3rem; /* Espaço entre itens */
 }
 
+/* Media query para telas maiores que 768px */
 @media (min-width: 768px) {
   .contact-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* Duas colunas de largura igual */
   }
 }
 
 .contact-card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: var(--card); /* Fundo usando variável */
+  border: 1px solid var(--border); /* Borda sutil */
+  border-radius: var(--radius); /* Cantos arredondados */
+  overflow: hidden; /* Esconde conteúdo que ultrapassa */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra sutil */
 }
 
 .contact-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  display: flex; /* Layout flexível */
+  align-items: flex-start; /* Alinha itens ao topo */
+  gap: 0.75rem; /* Espaço entre ícone e texto */
+  margin-bottom: 1.5rem; /* Margem inferior */
 }
 
 .contact-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--accent);
-  margin-top: 0.125rem;
+  width: 1.25rem; /* Largura do ícone */
+  height: 1.25rem; /* Altura do ícone */
+  color: var(--accent); /* Cor usando variável */
+  margin-top: 0.125rem; /* Margem superior para alinhamento */
 }
 
 .contact-title {
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--primary);
+  font-weight: 600; /* Peso da fonte */
+  margin-bottom: 0.25rem; /* Margem inferior */
+  color: var(--primary); /* Cor usando variável */
 }
 
 .contact-address {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.875rem; /* Tamanho da fonte */
+  line-height: 1.5; /* Altura da linha */
 }
 
 .contact-info {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  padding-top: 1.5rem; /* Padding superior */
+  border-top: 1px solid var(--border); /* Borda superior */
 }
 
 .contact-info p {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  margin-bottom: 0.5rem;
+  color: var(--muted-foreground); /* Cor usando variável */
+  font-size: 0.875rem; /* Tamanho da fonte */
+  margin-bottom: 0.5rem; /* Margem inferior */
 }
 
 .work-description {
-  color: var(--muted-foreground);
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
+  color: var(--muted-foreground); /* Cor usando variável */
+  margin-bottom: 1.5rem; /* Margem inferior */
+  line-height: 1.6; /* Altura da linha */
 }
 
-/* Enhanced footer with professional styling */
+/* Rodapé aprimorado com estilo profissional */
 .footer {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--muted-foreground) 100%);
-  color: var(--primary-foreground);
-  padding: 3rem 1rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--muted-foreground) 100%); /* Gradiente diagonal */
+  color: var(--primary-foreground); /* Cor do texto sobre fundo primário */
+  padding: 3rem 1rem; /* Padding interno */
 }
 
 .footer-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
+  display: flex; /* Layout flexível */
+  flex-direction: column; /* Direção vertical */
+  align-items: center; /* Alinha itens ao centro */
+  gap: 1.5rem; /* Espaço entre itens */
 }
 
+/* Media query para telas maiores que 768px */
 @media (min-width: 768px) {
   .footer-content {
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: row; /* Direção horizontal */
+    justify-content: space-between; /* Espaça itens entre si */
   }
 }
 
 .footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: flex; /* Layout flexível para logo */
+  align-items: center; /* Alinha ícone e texto */
+  gap: 0.5rem; /* Espaço entre ícone e texto */
 }
 
 .footer-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--accent);
+  width: 1.5rem; /* Largura do ícone */
+  height: 1.5rem; /* Altura do ícone */
+  color: var(--accent); /* Cor usando variável */
 }
 
 .footer-text {
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-weight: 700; /* Peso da fonte (negrito) */
+  font-size: 1.1rem; /* Tamanho da fonte */
 }
 
 .footer-info {
-  text-align: center;
-  font-size: 0.875rem;
-  opacity: 0.9;
+  text-align: center; /* Centraliza o texto */
+  font-size: 0.875rem; /* Tamanho da fonte */
+  opacity: 0.9; /* Transparência */
 }
 
+/* Media query para telas maiores que 768px */
 @media (min-width: 768px) {
   .footer-info {
-    text-align: right;
+    text-align: right; /* Alinha texto à direita */
   }
 }
 
 .footer-info p {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.25rem; /* Margem inferior */
 }
