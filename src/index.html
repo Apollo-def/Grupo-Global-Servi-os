@@ -12,6 +12,8 @@
     
     <!-- Script para carregar ícones Lucide, biblioteca de ícones vetoriais -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Script para Chart.js, biblioteca para criar gráficos interativos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </head>
 <body>
@@ -60,6 +62,10 @@
                 </div>
             </div>
         </div>
+        <!-- Imagem de fundo real para o hero -->
+        <div class="hero-image">
+            <img src="img/img1.jpg" alt="Equipe do Grupo Global Serviços em ação" class="hero-bg-image">
+        </div>
     </section>
 
     <!-- Seção Sobre Nós da empresa -->
@@ -96,11 +102,15 @@
                             <div class="stat-label">Estados Atendidos</div>
                         </div>
                     </div>
+                    <!-- Canvas para o gráfico de contratações anuais, demonstrando crescimento -->
+                    <div class="chart-container">
+                        <canvas id="graficoTreinamentos" width="400" height="200"></canvas>
+                    </div>
                 </div>
                 <!-- Coluna com cards apresentando missão e visão -->
                 <div class="about-cards">
                     <!-- Card da missão da empresa -->
-                    <div class="card">
+                    <div class="card">  
                         <!-- Cabeçalho do card -->
                         <div class="card-header">
                             <h3 class="card-title">Nossa Missão</h3>
@@ -204,6 +214,37 @@
                     <i data-lucide="scan" class="service-icon"></i>
                     <h3 class="service-title">Digitalização</h3>
                     <p class="service-description">Conversão de documentos físicos para formato digital com segurança</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Galeria de Imagens, exibindo fotos reais da empresa e equipe -->
+    <section id="galeria" class="gallery">
+        <!-- Container para centralizar o conteúdo da galeria -->
+        <div class="container">
+            <!-- Cabeçalho da seção de galeria -->
+            <div class="section-header">
+                <!-- Título da seção de galeria -->
+                <h2 class="section-title">Nossa Galeria</h2>
+                <!-- Descrição da galeria -->
+                <p class="section-description">
+                    Veja um pouco do nosso trabalho e equipe em ação nos projetos pelo Brasil.
+                </p>
+            </div>
+            <!-- Grid responsivo para exibir as imagens da galeria -->
+            <div class="gallery-grid">
+                <!-- Imagem 1 da galeria -->
+                <div class="gallery-item">
+                    <img src="img/img.jpg" alt="Equipe em treinamento" class="gallery-image">
+                </div>
+                <!-- Imagem 2 da galeria -->
+                <div class="gallery-item">
+                    <img src="img/img1.jpg" alt="Profissionais em ação" class="gallery-image">
+                </div>
+                <!-- Imagem 3 da galeria -->
+                <div class="gallery-item">
+                    <img src="img/treinamento.jpg" alt="Treinamento da equipe" class="gallery-image">
                 </div>
             </div>
         </div>
@@ -460,27 +501,18 @@
         </div>
     </footer>
 
-    <!-- Script JavaScript principal para funcionalidades interativas -->
-    <script>
-        // grafical de quanrtidade de contrataçao anual
-        const ctx = document.getElementById('graficoTreinamentos').getContext('2d');
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['2019', '2020', '2021', '2022', '2023'],
-                datasets: [{
-                    label: 'Contratações Anuais',
-                    data: [50, 75, 100, 150, 200],
-                    backgroundColor: '#004080'
+    <!-- Scripts JavaScript para funcionalidades interativas -->
+    <!-- API client para conteúdo dinâmico -->
+    <script src="scripts/api.js"></script>
+    <!-- Script principal -->
+    <script src="scripts/main.js"></script>
 
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { display: false }
-                }
-            }
+    <!-- Script para inicializar conteúdo dinâmico -->
+    <script>
+        // Carregar conteúdo dinâmico quando o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Tentar carregar dados dinâmicos da API (gráfico será criado lá)
+            await loadDynamicContent();
         });
     </script>
 <!-- Fim do corpo da página -->

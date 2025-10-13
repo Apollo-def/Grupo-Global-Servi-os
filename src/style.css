@@ -168,16 +168,29 @@ body {
   left: 0; /* Esquerda */
   right: 0; /* Direita */
   bottom: 0; /* Fundo */
-  background-image: url("/placeholder.svg?height=800&width=1200"); /* Imagem de fundo */
-  background-size: cover; /* Cobre toda a área */
-  background-position: center; /* Centralizada */
-  opacity: 0.1; /* Transparência */
+  background: rgba(0, 0, 0, 0.3); /* Overlay escuro para melhor legibilidade */
   z-index: 1; /* Camada inferior */
 }
 
 .hero-content {
   position: relative; /* Posicionamento relativo para z-index */
   z-index: 2; /* Camada superior ao fundo */
+}
+
+.hero-image {
+  position: absolute; /* Posicionamento absoluto para cobrir toda a seção */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0; /* Camada inferior ao conteúdo */
+}
+
+.hero-bg-image {
+  width: 100%; /* Largura total */
+  height: 100%; /* Altura total */
+  object-fit: cover; /* Cobre a área sem distorcer */
+  opacity: 0.2; /* Transparência para não interferir no texto */
 }
 
 .hero-title {
@@ -633,4 +646,45 @@ body {
 
 .footer-info p {
   margin-bottom: 0.25rem; /* Margem inferior */
+}
+
+/* Estilos para o container do gráfico */
+.chart-container {
+  margin-top: 2rem; /* Margem superior */
+  max-width: 100%; /* Largura máxima */
+  height: auto; /* Altura automática */
+}
+
+/* Estilos para a seção de galeria */
+.gallery {
+  padding: 5rem 1rem; /* Padding vertical e horizontal */
+  background-color: var(--background); /* Fundo usando variável */
+}
+
+.gallery-grid {
+  display: grid; /* Layout em grid */
+  gap: 2rem; /* Espaço entre itens */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colunas responsivas */
+}
+
+.gallery-item {
+  overflow: hidden; /* Esconde conteúdo que ultrapassa */
+  border-radius: var(--radius); /* Cantos arredondados */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+  transition: transform 0.3s ease; /* Transição suave */
+}
+
+.gallery-item:hover {
+  transform: scale(1.05); /* Aumenta ligeiramente ao passar o mouse */
+}
+
+.gallery-image {
+  width: 100%; /* Largura total */
+  height: 250px; /* Altura fixa */
+  object-fit: cover; /* Cobre a área sem distorcer */
+  transition: transform 0.3s ease; /* Transição suave */
+}
+
+.gallery-item:hover .gallery-image {
+  transform: scale(1.1); /* Zoom na imagem ao passar o mouse */
 }

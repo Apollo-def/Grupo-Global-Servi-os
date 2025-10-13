@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Grupo Global Serviços</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos gerais */
+        :root {
+            --primary-color: #004080;
+            --primary-hover: #0066cc;
+            --success-color: #d4edda;
+            --success-text: #155724;
+            --error-color: #f8d7da;
+            --error-text: #721c24;
+            --border-color: #ddd;
+            --light-bg: #f9f9f9;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        h1, h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        h1 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        /* Estilos para formulários */
+        .form-section {
+            background: white;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        /* Botões */
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Itens da lista */
+        .item-list {
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .list-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px;
+            background: var(--light-bg);
+        }
+        
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .list-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .list-item-title {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .list-item-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        /* Mensagens */
+        #message {
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: var(--success-color);
+            color: var(--success-text);
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: var(--error-color);
+            color: var(--error-text);
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Tabs para navegação */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            margin-right: 5px;
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: white;
+            border-color: var(--border-color);
+            border-bottom: 1px solid white;
+            margin-bottom: -1px;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Ícones de serviços */
+        .icon-preview {
+            display: inline-block;
+            width: 24px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-cogs"></i> Painel Administrativo - Grupo Global Serviços</h1>
+        <p>Acesse este painel para atualizar conteúdo dinâmico do site sem necessidade de editar código.</p>
+        <div style="margin-top: 15px;">
+            <button id="logoutBtn" class="btn btn-danger" style="font-size: 14px; padding: 8px 16px;">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+    </header>
+
+    <!-- Navegação por abas -->
+    <div class="tabs">
+        <div class="tab active" data-tab="contact">Contato</div>
+        <div class="tab" data-tab="services">Serviços</div>
+        <div class="tab" data-tab="locations">Locais</div>
+        <div class="tab" data-tab="gallery">Galeria</div>
+    </div>
+
+    <!-- Mensagens do sistema -->
+    <div id="message"></div>
+
+    <!-- Aba de Contato -->
+    <div id="contact" class="tab-content active">
+        <div class="form-section">
+            <h2><i class="fas fa-address-book"></i> Informações de Contato</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" placeholder="exemplo@empresa.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefone:</label>
+                    <input type="text" id="phone" placeholder="(11) 99999-9999" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Endereço:</label>
+                    <textarea id="address" placeholder="Endereço completo da empresa" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cnpj">CNPJ:</label>
+                    <input type="text" id="cnpj" placeholder="00.000.000/0000-00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="razaoSocial">Razão Social:</label>
+                    <input type="text" id="razaoSocial" placeholder="Razão Social da empresa" required>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Atualizar Contato
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aba de Serviços -->
+    <div id="services" class="tab-content">
+        <div class="form-section">
+            <h2><i class="fas fa-concierge-bell"></i> Serviços Oferecidos</h2>
+            <form id="servicesForm">
+                <div class="form-group">
+                    <label>Novo Serviço:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
+                        <input type="text" id="newServiceIcon" placeholder="Ícone (ex: fas fa-sparkles)">
+                        <input type="text" id="newServiceTitle" placeholder="Título do Serviço">
+                    </div>
+                    <textarea id="newServiceDesc" placeholder="Descrição detalhada do serviço" style="margin-top: 10px;"></textarea>
+                    <button type="button" class="btn" onclick="addService()" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Adicionar Serviço
+                    </button>
+                </div>
+                
+                <div class="item-list" id="servicesList">
+                    <!-- Lista de serviços será carregada aqui dinamicamente -->
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Salvar Alterações nos Serviços
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aba de Locais -->
+    <div id="locations" class="tab-content">
+        <div class="form-section">
+            <h2><i class="fas fa-map-marker-alt"></i> Locais de Atuação</h2>
+            <form id="locationsForm">
+                <div class="form-group">
+                    <label>Novo Local:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                        <input type="text" id="newLocationName" placeholder="Nome do Local">
+                        <input type="text" id="newLocationPhone" placeholder="Telefone">
+                        <input type="text" id="newLocationBadge" placeholder="Badge (opcional)">
+                    </div>
+                    <button type="button" class="btn" onclick="addLocation()" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Adicionar Local
+                    </button>
+                </div>
+                
+                <div class="item-list" id="locationsList">
+                    <!-- Lista de locais será carregada aqui dinamicamente -->
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Salvar Alterações nos Locais
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aba de Galeria -->
+    <div id="gallery" class="tab-content">
+        <div class="form-section">
+            <h2><i class="fas fa-images"></i> Galeria de Imagens</h2>
+            <form id="galleryForm">
+                <div class="form-group">
+                    <label>Nova Imagem:</label>
+                    <input type="file" id="newImage" accept="image/*" style="margin-bottom: 10px;">
+                    <input type="text" id="newImageAlt" placeholder="Texto alternativo (alt) da imagem">
+                    <button type="button" class="btn" onclick="addImage()" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Adicionar Imagem
+                    </button>
+                </div>
+                
+                <div class="item-list" id="galleryList">
+                    <!-- Lista de imagens será carregada aqui dinamicamente -->
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Salvar Alterações na Galeria
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configurações da API
+        const API_BASE = 'http://localhost:3001/api';
+        let siteData = {};
+
+        // Inicialização do painel
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar navegação por abas
+            setupTabs();
+            
+            // Carregar dados iniciais
+            loadData();
+            
+            // Configurar event listeners para os formulários
+            setupFormListeners();
+        });
+
+        // Configura a navegação por abas
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove a classe active de todas as abas e conteúdos
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Adiciona a classe active à aba clicada
+                    this.classList.add('active');
+                    
+                    // Mostra o conteúdo correspondente
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // Configura os event listeners para os formulários
+        function setupFormListeners() {
+            document.getElementById('contactForm').addEventListener('submit', handleContactSubmit);
+            document.getElementById('servicesForm').addEventListener('submit', handleServicesSubmit);
+            document.getElementById('locationsForm').addEventListener('submit', handleLocationsSubmit);
+            document.getElementById('galleryForm').addEventListener('submit', handleGallerySubmit);
+
+            // Configurar botão de logout
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        }
+
+        // Função para fazer logout
+        async function handleLogout() {
+            try {
+                const response = await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (response.ok) {
+                    window.location.href = '/login';
+                } else {
+                    showMessage('Erro ao fazer logout', 'error');
+                }
+            } catch (error) {
+                console.error('Erro no logout:', error);
+                showMessage('Erro ao fazer logout', 'error');
+            }
+        }
+
+        // Carrega os dados do site da API
+        async function loadData() {
+            try {
+                showMessage('Carregando dados...', 'info');
+                const response = await fetch(`${API_BASE}/site-data`);
+                
+                if (!response.ok) {
+                    throw new Error(`Erro ${response.status}: ${response.statusText}`);
+                }
+                
+                siteData = await response.json();
+                populateForms();
+                showMessage('Dados carregados com sucesso!', 'success');
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+                showMessage('Erro ao carregar dados: ' + error.message, 'error');
+            }
+        }
+
+        // Preenche os formulários com os dados carregados
+        function populateForms() {
+            // Preenche formulário de contato
+            if (siteData.contact) {
+                document.getElementById('email').value = siteData.contact.email || '';
+                document.getElementById('phone').value = siteData.contact.phone || '';
+                document.getElementById('address').value = siteData.contact.address || '';
+                document.getElementById('cnpj').value = siteData.contact.cnpj || '';
+                document.getElementById('razaoSocial').value = siteData.contact.razaoSocial || '';
+            }
+
+            // Preenche lista de serviços
+            populateServicesList();
+            
+            // Preenche lista de locais
+            populateLocationsList();
+            
+            // Preenche galeria de imagens
+            populateGalleryList();
+        }
+
+        // Preenche a lista de serviços
+        function populateServicesList() {
+            const servicesList = document.getElementById('servicesList');
+            
+            if (!siteData.services || siteData.services.length === 0) {
+                servicesList.innerHTML = '<div class="list-item">Nenhum serviço cadastrado.</div>';
+                return;
+            }
+            
+            servicesList.innerHTML = siteData.services.map((service, index) => `
+                <div class="list-item" data-index="${index}">
+                    <div class="list-item-header">
+                        <div class="list-item-title">
+                            <span class="icon-preview"><i class="${service.icon}"></i></span>
+                            ${service.title}
+                        </div>
+                        <div class="list-item-actions">
+                            <button type="button" class="btn btn-danger" onclick="removeService(${index})">
+                                <i class="fas fa-trash"></i> Remover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${service.icon}" placeholder="Ícone" onchange="updateServiceField(${index}, 'icon', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${service.title}" placeholder="Título" onchange="updateServiceField(${index}, 'title', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Descrição" onchange="updateServiceField(${index}, 'description', this.value)">${service.description}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Preenche a lista de locais
+        function populateLocationsList() {
+            const locationsList = document.getElementById('locationsList');
+            
+            if (!siteData.locations || siteData.locations.length === 0) {
+                locationsList.innerHTML = '<div class="list-item">Nenhum local cadastrado.</div>';
+                return;
+            }
+            
+            locationsList.innerHTML = siteData.locations.map((location, index) => `
+                <div class="list-item" data-index="${index}">
+                    <div class="list-item-header">
+                        <div class="list-item-title">${location.name}</div>
+                        <div class="list-item-actions">
+                            <button type="button" class="btn btn-danger" onclick="removeLocation(${index})">
+                                <i class="fas fa-trash"></i> Remover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${location.name}" placeholder="Nome" onchange="updateLocationField(${index}, 'name', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${location.phone}" placeholder="Telefone" onchange="updateLocationField(${index}, 'phone', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${location.badge || ''}" placeholder="Badge" onchange="updateLocationField(${index}, 'badge', this.value)">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Preenche a galeria de imagens
+        function populateGalleryList() {
+            const galleryList = document.getElementById('galleryList');
+            
+            if (!siteData.gallery || siteData.gallery.length === 0) {
+                galleryList.innerHTML = '<div class="list-item">Nenhuma imagem na galeria.</div>';
+                return;
+            }
+            
+            galleryList.innerHTML = siteData.gallery.map((image, index) => `
+                <div class="list-item" data-index="${index}">
+                    <div class="list-item-header">
+                        <div class="list-item-title">${image.alt}</div>
+                        <div class="list-item-actions">
+                            <button type="button" class="btn btn-danger" onclick="removeGalleryItem(${index})">
+                                <i class="fas fa-trash"></i> Remover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <img src="${image.src}" alt="${image.alt}" style="max-width: 100%; max-height: 150px; display: block; margin-bottom: 10px;">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${image.src}" placeholder="Caminho da Imagem" onchange="updateGalleryField(${index}, 'src', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" value="${image.alt}" placeholder="Texto Alternativo" onchange="updateGalleryField(${index}, 'alt', this.value)">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== FUNÇÕES PARA SERVIÇOS ==========
+
+        // Adiciona um novo serviço à lista
+        function addService() {
+            const icon = document.getElementById('newServiceIcon').value.trim();
+            const title = document.getElementById('newServiceTitle').value.trim();
+            const description = document.getElementById('newServiceDesc').value.trim();
+            
+            if (!icon || !title || !description) {
+                showMessage('Por favor, preencha todos os campos do serviço.', 'error');
+                return;
+            }
+            
+            // Inicializa o array de serviços se necessário
+            if (!siteData.services) {
+                siteData.services = [];
+            }
+            
+            // Adiciona o novo serviço
+            siteData.services.push({ icon, title, description });
+            
+            // Atualiza a lista e limpa os campos
+            populateServicesList();
+            document.getElementById('newServiceIcon').value = '';
+            document.getElementById('newServiceTitle').value = '';
+            document.getElementById('newServiceDesc').value = '';
+            
+            showMessage('Serviço adicionado com sucesso!', 'success');
+        }
+
+        // Remove um serviço da lista
+        function removeService(index) {
+            if (confirm('Tem certeza que deseja remover este serviço?')) {
+                siteData.services.splice(index, 1);
+                populateServicesList();
+                showMessage('Serviço removido com sucesso!', 'success');
+            }
+        }
+
+        // Atualiza um campo de serviço
+        function updateServiceField(index, field, value) {
+            if (siteData.services && siteData.services[index]) {
+                siteData.services[index][field] = value;
+            }
+        }
+
+        // ========== FUNÇÕES PARA LOCAIS ==========
+
+        // Adiciona um novo local à lista
+        function addLocation() {
+            const name = document.getElementById('newLocationName').value.trim();
+            const phone = document.getElementById('newLocationPhone').value.trim();
+            const badge = document.getElementById('newLocationBadge').value.trim();
+            
+            if (!name || !phone) {
+                showMessage('Por favor, preencha pelo menos o nome e telefone do local.', 'error');
+                return;
+            }
+            
+            // Inicializa o array de locais se necessário
+            if (!siteData.locations) {
+                siteData.locations = [];
+            }
+            
+            // Adiciona o novo local
+            siteData.locations.push({ name, phone, badge });
+            
+            // Atualiza a lista e limpa os campos
+            populateLocationsList();
+            document.getElementById('newLocationName').value = '';
+            document.getElementById('newLocationPhone').value = '';
+            document.getElementById('newLocationBadge').value = '';
+            
+            showMessage('Local adicionado com sucesso!', 'success');
+        }
+
+        // Remove um local da lista
+        function removeLocation(index) {
+            if (confirm('Tem certeza que deseja remover este local?')) {
+                siteData.locations.splice(index, 1);
+                populateLocationsList();
+                showMessage('Local removido com sucesso!', 'success');
+            }
+        }
+
+        // Atualiza um campo de local
+        function updateLocationField(index, field, value) {
+            if (siteData.locations && siteData.locations[index]) {
+                siteData.locations[index][field] = value;
+            }
+        }
+
+        // ========== FUNÇÕES PARA GALERIA ==========
+
+        // Adiciona uma nova imagem à galeria
+        function addImage() {
+            const fileInput = document.getElementById('newImage');
+            const altText = document.getElementById('newImageAlt').value.trim();
+            const file = fileInput.files[0];
+            
+            if (!file || !altText) {
+                showMessage('Por favor, selecione uma imagem e forneça um texto alternativo.', 'error');
+                return;
+            }
+            
+            // Verifica se o arquivo é uma imagem
+            if (!file.type.match('image.*')) {
+                showMessage('Por favor, selecione um arquivo de imagem válido.', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                const filename = file.name;
+                
+                // Envia a imagem para o servidor
+                fetch(`${API_BASE}/upload-image`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ imageData, filename })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro no upload da imagem');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.message && data.path) {
+                        // Inicializa o array da galeria se necessário
+                        if (!siteData.gallery) {
+                            siteData.gallery = [];
+                        }
+                        
+                        // Adiciona a nova imagem à galeria
+                        siteData.gallery.push({ src: data.path, alt: altText });
+                        
+                        // Atualiza a lista e limpa os campos
+                        populateGalleryList();
+                        fileInput.value = '';
+                        document.getElementById('newImageAlt').value = '';
+                        
+                        showMessage('Imagem adicionada com sucesso!', 'success');
+                    } else {
+                        throw new Error(data.message || 'Erro desconhecido no upload');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro no upload:', error);
+                    showMessage('Erro ao fazer upload da imagem: ' + error.message, 'error');
+                });
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Remove uma imagem da galeria
+        function removeGalleryItem(index) {
+            if (confirm('Tem certeza que deseja remover esta imagem da galeria?')) {
+                siteData.gallery.splice(index, 1);
+                populateGalleryList();
+                showMessage('Imagem removida com sucesso!', 'success');
+            }
+        }
+
+        // Atualiza um campo da galeria
+        function updateGalleryField(index, field, value) {
+            if (siteData.gallery && siteData.gallery[index]) {
+                siteData.gallery[index][field] = value;
+            }
+        }
+
+        // ========== HANDLERS DE SUBMISSÃO DE FORMULÁRIOS ==========
+
+        // Manipula o envio do formulário de contato
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            const contact = {
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                cnpj: document.getElementById('cnpj').value,
+                razaoSocial: document.getElementById('razaoSocial').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/contact`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contact })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erro ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                showMessage(data.message || 'Informações de contato atualizadas com sucesso!', 'success');
+            } catch (error) {
+                console.error('Erro ao atualizar contato:', error);
+                showMessage('Erro ao atualizar informações de contato: ' + error.message, 'error');
+            }
+        }
+
+        // Manipula o envio do formulário de serviços
+        async function handleServicesSubmit(e) {
+            e.preventDefault();
+            
+            if (!siteData.services || siteData.services.length === 0) {
+                showMessage('Nenhum serviço para salvar.', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/services`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ services: siteData.services })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erro ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                showMessage(data.message || 'Serviços atualizados com sucesso!', 'success');
+            } catch (error) {
+                console.error('Erro ao atualizar serviços:', error);
+                showMessage('Erro ao atualizar serviços: ' + error.message, 'error');
+            }
+        }
+
+        // Manipula o envio do formulário de locais
+        async function handleLocationsSubmit(e) {
+            e.preventDefault();
+            
+            if (!siteData.locations || siteData.locations.length === 0) {
+                showMessage('Nenhum local para salvar.', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/locations`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ locations: siteData.locations })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erro ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                showMessage(data.message || 'Locais atualizados com sucesso!', 'success');
+            } catch (error) {
+                console.error('Erro ao atualizar locais:', error);
+                showMessage('Erro ao atualizar locais: ' + error.message, 'error');
+            }
+        }
+
+        // Manipula o envio do formulário da galeria
+        async function handleGallerySubmit(e) {
+            e.preventDefault();
+            
+            if (!siteData.gallery || siteData.gallery.length === 0) {
+                showMessage('Nenhuma imagem na galeria para salvar.', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/gallery`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ gallery: siteData.gallery })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erro ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                showMessage(data.message || 'Galeria atualizada com sucesso!', 'success');
+            } catch (error) {
+                console.error('Erro ao atualizar galeria:', error);
+                showMessage('Erro ao atualizar galeria: ' + error.message, 'error');
+            }
+        }
+
+        // ========== FUNÇÕES AUXILIARES ==========
+
+        // Exibe mensagens para o usuário
+        function showMessage(message, type = 'info') {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = type;
+            
+            // Remove a mensagem após 5 segundos (exceto para erros)
+            if (type !== 'error') {
+                setTimeout(() => {
+                    messageEl.textContent = '';
+                    messageEl.className = '';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
